@@ -3,12 +3,13 @@ package controller.game.modes;
 import java.util.List;
 
 import controller.game.Game;
+import controller.game.factory.GameMode;
 import model.player.Player;
 
 public class TacticGame extends Game{
 
     public TacticGame(List<Player> players) {
-        super(players);
+        super(GameMode.TACTIC, players);
         //TODO Auto-generated constructor stub
     }
 
