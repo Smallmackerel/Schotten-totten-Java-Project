@@ -28,4 +28,8 @@ public class ClanCard extends Card {
     public void setColor(Colors color) {
         this.color = color;
     }
+
+    public String toString() {
+        return color + " " + value;
+    }
 }
