@@ -2,6 +2,7 @@ package controller.game.modes;
 
 import java.util.List;
 
+import controller.communication.DeckState;
 import controller.game.Game;
 import controller.game.factory.GameMode;
 import model.player.Player;
@@ -17,6 +18,12 @@ public class ExpertGame extends Game{
     public void play() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'play'");
+    }
+
+    @Override
+    public List<DeckState> getDecksState() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getDecksState'");
     }
     
 }

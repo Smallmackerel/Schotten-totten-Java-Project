@@ -3,12 +3,9 @@ MODE : *Tactique | Classique | Expert*
 Pile Tactique : *nb cartes restantes*
 Pile Clan : *nb cartes restantes*
 
-Main joueur (*NORTH || SOUTH*) :
+Main joueur adverse cacher :
 | 4 R |     |     |     |     |     |     |     |     |
 | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) | (9) |
-
-NORTH 
-
 
 
  (1) (2) (3) (4) (5) (6) (7) (8) (9) 
@@ -20,12 +17,9 @@ NORTH
 |    |    |    |    |    |    |    |    |    |  
 |    |    |    |    |    |    |    |    |    |  
 
-*(N) (S) ....************************
+
+Main joueur :
+| 4 R |     |     |     |     |     |     |     |     |
+| (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) | (9) |
 
 
-SOUTH
-
-==============================================================
-Numéro carte : 
-Numéro borne : 
---ERROR-- 

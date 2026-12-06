@@ -1,6 +1,8 @@
 package model.card.tacticCard;
 
+import controller.game.Game;
 import model.card.Card;
+import model.player.Player;
 
 public class TacticCard extends Card {
 
@@ -17,5 +19,11 @@ public class TacticCard extends Card {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    @Override
+    public void applyEffect(Player player, Game game) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
     }
 }

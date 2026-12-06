@@ -1,6 +1,20 @@
 package model.card.clanCard;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+import controller.communication.BoardState;
+import controller.communication.Choice;
+import controller.communication.GameMessage;
+import controller.communication.MessageType;
+import controller.communication.PlayerResponse;
+import controller.game.Game;
+import model.Battlefield;
 import model.card.Card;
+import model.player.Player;
+import model.player.PlayerSide;
+import view.GameDisplay;
 
 public class ClanCard extends Card {
 
@@ -31,5 +45,68 @@ public class ClanCard extends Card {
 
     public String toString() {
         return color + " " + value;
+    }
+
+    @Override
+    public void applyEffect(Player player, Game game) {
+
+        List<Player> players = game.getPlayers();
+        Player opponent = players.get(0) == player ? players.get(1) : players.get(0);
+        
+        GameMessage request = new GameMessage(
+            MessageType.REQUEST,
+            "Veuillez choisir la borne ou vous voulez placer la carte",
+            new BoardState(game.getBattlefields(), game.getDecksState()),
+            GameDisplay.displayGame(game.getBattlefields(), player, opponent, game.getDecksState()), 
+            player.getCards(),
+            getChoices(game.getBattlefields(), player)
+        );
+
+        PlayerResponse response = player.receive(request);
+        Choice choice = response.getChoice();
+
+        Battlefield battlefield = game.getBattlefields().get(choice.getId()-1);
+        battlefield.addCard(this, player);
+    }
+
+
+    private List<Choice> getChoices(List<Battlefield> battlefields, Player player) {
+        PlayerSide side = player.getSide();
+        List<Choice> choices = new ArrayList<>();
+
+        for (Battlefield battlefield : battlefields) {
+            boolean available;
+
+            if (side == PlayerSide.NORTH) available = battlefield.getNorth().size() < battlefield.getMaxCardsPerSide();
+            else available = battlefield.getSouth().size() < battlefield.getMaxCardsPerSide();
+            
+            choices.add(new Choice(
+                battlefield.getId(),
+                "Battlefield " + battlefield.getId(),
+                "Placer une carte sur la borne " + battlefield.getId(),
+                available
+            ));
+        }
+
+        return choices;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof ClanCard other)) {
+            return false;
+        }
+
+        return this.value == other.value && this.color == other.color;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(value, color);
     }
 }
