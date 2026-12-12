@@ -2,6 +2,8 @@ package controller.game;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import controller.communication.Choice;
 import controller.communication.DeckState;
 import controller.game.factory.GameMode;
 import model.Battlefield;
@@ -24,17 +26,45 @@ public abstract class Game {
         this.battlefields = new ArrayList<>();
     }
 
+    public abstract void play();
+
+    protected abstract void drawCard(Player player);
+
+    protected abstract boolean playCard(Player player);
+
+    public abstract List<DeckState> getDecksState();
+
+    protected abstract int[] getFormationStrength(List<Card> cards);
+
+    protected abstract Player verifyClaim(Battlefield battlefield);
+
+    protected abstract Player claimEarly(Battlefield battlefield);
+
     public List<Battlefield> getBattlefields() {
         return battlefields;
     }
-
-    public abstract List<DeckState> getDecksState();
 
     public List<Player> getPlayers() {
         return players;
     }
 
-    public abstract void play();
+    protected Player getPlayerBySide(PlayerSide side) {
+        for (Player player : players) {
+            if (player.getSide() == side) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    protected boolean hasAvailableChoice(List<Choice> choices) {
+        for (Choice choice : choices) {
+            if (choice.isAvailable()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     protected boolean isGameOver() {
         for (Player player : players) {
@@ -59,25 +89,10 @@ public abstract class Game {
         return false;
     }
 
-    protected Player getPlayerBySide(PlayerSide side) {
-        for (Player player : players) {
-            if (player.getSide() == side) {
-                return player;
-            }
-        }
-        return null;
-    }
-
     protected void verifyAllClaims() {
-
         for (Battlefield battlefield : battlefields) {
             verifyClaim(battlefield);
         }
     }
 
-    protected abstract Player verifyClaim(Battlefield battlefield);
-
-    protected abstract int[] getFormationStrength(List<Card> cards);
-
-    protected abstract Player claimEarly(Battlefield battlefield);
 }
