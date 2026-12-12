@@ -5,6 +5,8 @@ import java.util.List;
 import controller.communication.DeckState;
 import controller.game.Game;
 import controller.game.factory.GameMode;
+import model.Battlefield;
+import model.card.Card;
 import model.player.Player;
 
 public class ExpertGame extends Game{
@@ -24,6 +26,24 @@ public class ExpertGame extends Game{
     public List<DeckState> getDecksState() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getDecksState'");
+    }
+
+    @Override
+    protected Player verifyClaim(Battlefield battlefield) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'verifyClaim'");
+    }
+
+    @Override
+    protected int[] getFormationStrength(List<Card> cards) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getFormationStrength'");
+    }
+
+    @Override
+    protected Player claimEarly(Battlefield battlefield) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'claimEarly'");
     }
     
 }
