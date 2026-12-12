@@ -7,9 +7,16 @@ import controller.game.Game;
 import controller.game.factory.GameMode;
 import model.Battlefield;
 import model.card.Card;
+import model.deck.ClanDeck;
+import model.deck.TacticDeck;
 import model.player.Player;
 
 public class TacticGame extends Game{
+
+    private static final int BATTLEFIELD_COUNT = 9;
+    private static final int INITIAL_HAND_SIZE = 7;
+    private final ClanDeck clanDeck = new ClanDeck();
+    private final TacticDeck tacticDeck = new TacticDeck();
 
     public TacticGame(List<Player> players) {
         super(GameMode.TACTIC, players);

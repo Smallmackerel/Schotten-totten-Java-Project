@@ -4,7 +4,7 @@ import controller.game.Game;
 import model.card.Card;
 import model.player.Player;
 
-public class TacticCard extends Card {
+public abstract class TacticCard extends Card {
 
     private String name;
 
@@ -22,8 +22,5 @@ public class TacticCard extends Card {
     }
 
     @Override
-    public void applyEffect(Player player, Game game) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
-    }
+    public abstract void applyEffect(Player player, Game game);
 }
