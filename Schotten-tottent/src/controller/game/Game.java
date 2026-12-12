@@ -6,7 +6,9 @@ import java.util.List;
 import controller.communication.DeckState;
 import controller.game.factory.GameMode;
 import model.Battlefield;
+import model.card.Card;
 import model.player.Player;
+import model.player.PlayerSide;
 
 public abstract class Game {
 
@@ -23,8 +25,6 @@ public abstract class Game {
         this.battlefields = new ArrayList<>();
     }
 
-    public abstract void play();
-
     public List<Battlefield> getBattlefields() {
         return battlefields;
     }
@@ -35,4 +35,57 @@ public abstract class Game {
         return players;
     }
 
+    public abstract void play();
+
+    protected boolean isGameOver() {
+        for (Player player : players) {
+            int claimedCount = 0;
+            int consecutiveCount = 0;
+
+            for (Battlefield battlefield : battlefields) {
+                if (battlefield.getOwner() == player) {
+                    claimedCount++;
+                    consecutiveCount++;
+                } else {
+                    consecutiveCount = 0;
+                }
+
+                // Condition 1: Own 5 battlefields
+                if (claimedCount >= 5) {
+                    System.out.println("Player " + player.getName() + " has won!");
+                    return true;
+                }
+
+                // Condition 2: Own 3 consecutive battlefields
+                if (consecutiveCount >= 3) {
+                    System.out.println("Player " + player.getName() + " has won!");
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    protected Player getPlayerBySide(PlayerSide side) {
+        for (Player player : players) {
+            if (player.getSide() == side) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    protected void verifyAllClaims() {
+
+        for (Battlefield battlefield : battlefields) {
+            verifyClaim(battlefield);
+        }
+    }
+
+    protected abstract Player verifyClaim(Battlefield battlefield);
+
+    protected abstract int[] getFormationStrength(List<Card> cards);
+
+    protected abstract Player claimEarly(Battlefield battlefield);
 }

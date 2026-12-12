@@ -112,14 +112,8 @@ public class ClassicGame extends Game{
         return choices;
     }
 
-    private void verifyAllClaims() {
 
-        for (Battlefield battlefield : battlefields) {
-            verifyClaim(battlefield);
-        }
-    }
-
-    private Player verifyClaim(Battlefield battlefield) {
+    protected Player verifyClaim(Battlefield battlefield) {
 
         // Check whether the battlefield has already been claimed
         if (battlefield.getOwner() != null) {
@@ -167,16 +161,7 @@ public class ClassicGame extends Game{
         return claimEarly(battlefield);
     }
 
-    private Player getPlayerBySide(PlayerSide side) {
-        for (Player player : players) {
-            if (player.getSide() == side) {
-                return player;
-            }
-        }
-        return null;
-    }
-
-    private int[] getFormationStrength(List<Card> cards) {
+    protected int[] getFormationStrength(List<Card> cards) {
 
         if (cards == null || cards.isEmpty()) {
             throw new IllegalArgumentException("The formation is empty.");
@@ -254,7 +239,7 @@ public class ClassicGame extends Game{
         return new int[]{rank, sum};
     }
 
-    private Player claimEarly(Battlefield battlefield) {
+    protected Player claimEarly(Battlefield battlefield) {
 
         List<Card> north = battlefield.getNorth();
         List<Card> south = battlefield.getSouth();
@@ -338,7 +323,6 @@ public class ClassicGame extends Game{
 
         return unseenCards;
     }
-
     
     private boolean canOpponentBeat(
         List<Card> opponentCards,
@@ -386,35 +370,4 @@ public class ClassicGame extends Game{
 
         return false;
     }
-
-    private boolean isGameOver() {
-        for (Player player : players) {
-            int claimedCount = 0;
-            int consecutiveCount = 0;
-
-            for (Battlefield battlefield : battlefields) {
-                if (battlefield.getOwner() == player) {
-                    claimedCount++;
-                    consecutiveCount++;
-                } else {
-                    consecutiveCount = 0;
-                }
-
-                // Condition 1: Own 5 battlefields
-                if (claimedCount >= 5) {
-                    System.out.println("Player " + player.getName() + " has won!");
-                    return true;
-                }
-
-                // Condition 2: Own 3 consecutive battlefields
-                if (consecutiveCount >= 3) {
-                    System.out.println("Player " + player.getName() + " has won!");
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
 }
