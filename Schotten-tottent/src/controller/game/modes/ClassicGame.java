@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import controller.communication.BoardState;
 import controller.communication.Choice;
 import controller.communication.DeckState;
@@ -46,52 +45,88 @@ public class ClassicGame extends Game{
     }
 
     public void play() {
+        int skippedTurns = 0;
         while(!isGameOver()){
             for (Player player : players) {
-                Player opponent = players.get(0) == player ? players.get(1) : players.get(0);
+                GameMessage.incrementWorkflowId();
 
-                GameMessage request = new GameMessage(
-                    MessageType.REQUEST,
-                    "Please choose the card you want to play.",
-                    new BoardState(battlefields, getDecksState()),
-                    GameDisplay.displayGame(battlefields, player, opponent, getDecksState()), 
-                    player.getCards(), 
-                    getChoices(player)
-                );
+                if (!playCard(player)) {
+                    skippedTurns++;
 
-                PlayerResponse response = player.receive(request);
-
-                if (response == null || response.getChoice() == null) {
-                    throw new IllegalStateException(
-                        "Invalid player response."
-                    );
+                    if (skippedTurns >= players.size()) {
+                        System.out.println("No player can play. Game stopped.");
+                        return;
+                    }
+                    continue;
                 }
 
-                Choice choice = response.getChoice();
+                skippedTurns = 0;
 
-                Card card = player.getCardById(choice.getId());
-
-                if (card == null) {
-                    throw new IllegalStateException(
-                        "Card not found in the player's hand."
-                    );
-                }
-                
-                player.removeCard(card);
-
-                card.applyEffect(player, this);
-
-                // Draw a new card if the deck is not empty
-                Card drawnCard = clanDeck.drawCard();
-
-                if (drawnCard != null) {
-                    player.addCard(drawnCard);
-                }
+                drawCard(player);
 
                 verifyAllClaims();
 
-                GameMessage.incrementWorkflowId();
+                if (isGameOver()) break;
             }
+        }
+    }
+
+    protected boolean playCard(Player player) {
+
+        Player opponent = players.get(0) == player ? players.get(1) : players.get(0);
+
+        List<Choice> cardChoices = getCardChoices(player);
+
+        if (!hasAvailableChoice(cardChoices)) {
+            System.out.println(player.getName() + " has no playable card. Turn skipped.");
+            return false;
+        }
+
+        GameMessage request = new GameMessage(
+            MessageType.REQUEST,
+            "Please choose the card you want to play.",
+            new BoardState(battlefields, getDecksState()),
+            GameDisplay.displayGame(battlefields, player, opponent, getDecksState()),
+            player.getCards(),
+            cardChoices
+        );
+
+        PlayerResponse response = player.receive(request);
+
+        if (response == null || response.getChoice() == null) {
+            throw new IllegalStateException("Invalid player response.");
+        }
+
+        Choice choice = response.getChoice();
+
+        if (!choice.isAvailable()) {
+            throw new IllegalStateException("The selected card cannot be played.");
+        }
+
+        Card card = player.getCardById(choice.getId());
+
+        if (card == null) {
+            throw new IllegalStateException("Card not found in the player's hand.");
+        }
+
+        player.removeCard(card);
+        card.applyEffect(player, this);
+
+        return true;
+    }
+
+    protected void drawCard(Player player) {
+
+        if (player.getCards().size() >= INITIAL_HAND_SIZE) {
+            System.out.println("Your hand is full. You cannot draw another card.");
+            return;
+        }
+
+        // Draw a new card if the deck is not empty
+        Card drawnCard = clanDeck.drawCard();
+
+        if (drawnCard != null) {
+            player.addCard(drawnCard);
         }
     }
 
@@ -103,7 +138,7 @@ public class ClassicGame extends Game{
         return decksState;
     }
 
-    private List<Choice> getChoices(Player player) {
+    private List<Choice> getCardChoices(Player player) {
         List<Choice> choices = new ArrayList<>();
         int i = 1;
         for ( Card card : player.getCards()) {
@@ -286,6 +321,7 @@ public class ClassicGame extends Game{
 
         return null;
     }
+
 
     private List<ClanCard> getUnseenClanCards() {
 

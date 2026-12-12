@@ -45,5 +45,17 @@ public class ExpertGame extends Game{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'claimEarly'");
     }
+
+    @Override
+    protected void drawCard(Player player) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'drawCard'");
+    }
+
+    @Override
+    protected boolean playCard(Player player) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'playCard'");
+    }
     
 }
