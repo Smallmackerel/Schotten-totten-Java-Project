@@ -25,7 +25,7 @@ import view.GameDisplay;
 
 public class ClassicGame extends Game{
 
-    private static final int BATTLEFIELD_COUN = 9;
+    private static final int BATTLEFIELD_COUNT = 9;
     private static final int INITIAL_HAND_SIZE = 6;
     private final ClanDeck clanDeck = new ClanDeck();
 
@@ -33,7 +33,7 @@ public class ClassicGame extends Game{
         super(GameMode.CLASSIC, players);
 
         // Initialize battlefields
-        for (int i = 0; i < BATTLEFIELD_COUN; i++) {
+        for (int i = 0; i < BATTLEFIELD_COUNT; i++) {
             battlefields.add(new Battlefield());
         }
 
@@ -48,13 +48,13 @@ public class ClassicGame extends Game{
     public void play() {
         while(!isGameOver()){
             for (Player player : players) {
-                Player playerAdverse = players.get(0) == player ? players.get(1) : players.get(0);
+                Player opponent = players.get(0) == player ? players.get(1) : players.get(0);
 
                 GameMessage request = new GameMessage(
                     MessageType.REQUEST,
-                    "Veuillez choisir la carte que vous souhaitez jouer.",
+                    "Please choose the card you want to play.",
                     new BoardState(battlefields, getDecksState()),
-                    GameDisplay.displayGame(battlefields, player, playerAdverse, getDecksState()), 
+                    GameDisplay.displayGame(battlefields, player, opponent, getDecksState()), 
                     player.getCards(), 
                     getChoices(player)
                 );
@@ -63,7 +63,7 @@ public class ClassicGame extends Game{
 
                 if (response == null || response.getChoice() == null) {
                     throw new IllegalStateException(
-                        "Réponse du joueur invalide."
+                        "Invalid player response."
                     );
                 }
 
@@ -73,7 +73,7 @@ public class ClassicGame extends Game{
 
                 if (card == null) {
                     throw new IllegalStateException(
-                        "Carte introuvable dans la main du joueur."
+                        "Card not found in the player's hand."
                     );
                 }
                 
@@ -81,7 +81,7 @@ public class ClassicGame extends Game{
 
                 card.applyEffect(player, this);
 
-                // Piocher une nouvelle carte si le paquet n'est pas vide
+                // Draw a new card if the deck is not empty
                 Card drawnCard = clanDeck.drawCard();
 
                 if (drawnCard != null) {
@@ -121,7 +121,7 @@ public class ClassicGame extends Game{
 
     private Player verifyClaim(Battlefield battlefield) {
 
-        // Vérifier si la borne est déjà réclamée
+        // Check whether the battlefield has already been claimed
         if (battlefield.getOwner() != null) {
             return null;
         }
@@ -134,12 +134,12 @@ public class ClassicGame extends Game{
         boolean northFull = north.size() == maxCards;
         boolean southFull = south.size() == maxCards;
 
-        // Aucun côté n'est complet
+        // Neither side is complete
         if (!northFull && !southFull) {
             return null;
         }
 
-        // Les deux côtés sont complets : réclamation normale
+        // Both sides are complete: normal claim
         if (northFull && southFull) {
 
             int[] northStrength = getFormationStrength(north);
@@ -163,7 +163,7 @@ public class ClassicGame extends Game{
             return winner;
         }
 
-        // Un seul côté est complet : réclamation anticipée
+        // Only one side is complete: early claim
         return claimEarly(battlefield);
     }
 
@@ -179,7 +179,7 @@ public class ClassicGame extends Game{
     private int[] getFormationStrength(List<Card> cards) {
 
         if (cards == null || cards.isEmpty()) {
-            throw new IllegalArgumentException("La formation est vide.");
+            throw new IllegalArgumentException("The formation is empty.");
         }
 
         List<ClanCard> clanCards = new ArrayList<>();
@@ -187,12 +187,12 @@ public class ClassicGame extends Game{
 
         int sum = 0;
 
-        // Vérification des types et récupération des valeurs
+        // Check card types and retrieve their values
         for (Card card : cards) {
 
             if (!(card instanceof ClanCard clanCard)) {
                 throw new IllegalArgumentException(
-                    "Une carte non ClanCard est présente en mode Classic."
+                    "A non-ClanCard is present in Classic mode."
                 );
             }
 
@@ -201,10 +201,10 @@ public class ClassicGame extends Game{
             sum += clanCard.getValue();
         }
 
-        // Trier les valeurs dans l'ordre croissant
+        // Sort values in ascending order
         Collections.sort(values);
 
-        // Vérifier si toutes les cartes ont la même couleur
+        // Check whether all cards have the same color
         boolean sameColor = true;
         Colors firstColor = clanCards.get(0).getColor();
 
@@ -215,7 +215,7 @@ public class ClassicGame extends Game{
             }
         }
 
-        // Vérifier si toutes les cartes ont la même valeur
+        // Check whether all cards have the same value
         boolean sameValue = true;
         int firstValue = values.get(0);
 
@@ -226,7 +226,7 @@ public class ClassicGame extends Game{
             }
         }
 
-        // Vérifier si les valeurs sont consécutives
+        // Check whether the values are consecutive
         boolean straight = true;
 
         for (int i = 1; i < values.size(); i++) {
@@ -236,19 +236,19 @@ public class ClassicGame extends Game{
             }
         }
 
-        // Déterminer le rang de la formation
+        // Determine the formation rank
         int rank;
 
         if (sameColor && straight) {
-            rank = 5; // Suite couleur
+            rank = 5; // Straight flush
         } else if (sameValue) {
-            rank = 4; // Brelan
+            rank = 4; // Three of a kind
         } else if (sameColor) {
-            rank = 3; // Couleur
+            rank = 3; // Flush
         } else if (straight) {
-            rank = 2; // Suite
+            rank = 2; // Straight
         } else {
-            rank = 1; // Somme
+            rank = 1; // Sum
         }
 
         return new int[]{rank, sum};
@@ -265,7 +265,7 @@ public class ClassicGame extends Game{
         List<Card> claimantCards;
         List<Card> opponentCards;
 
-        // Déterminer quel côté a terminé sa formation
+        // Determine which side completed its formation
         if (north.size() == maxCards && south.size() < maxCards) {
 
             claimant = getPlayerBySide(PlayerSide.NORTH);
@@ -306,7 +306,7 @@ public class ClassicGame extends Game{
 
         Set<ClanCard> unavailableCards = new HashSet<>();
 
-        // Cartes déjà placées sur toutes les bornes
+        // Cards already placed on all battlefields
         for (Battlefield battlefield : battlefields) {
 
             for (Card card : battlefield.getNorth()) {
@@ -324,7 +324,7 @@ public class ClassicGame extends Game{
 
         List<ClanCard> unseenCards = new ArrayList<>();
 
-        // Générer les 54 cartes possibles
+        // Generate all 54 possible cards
         for (Colors color : Colors.values()) {
             for (int value = 1; value <= 9; value++) {
 
@@ -348,12 +348,12 @@ public class ClassicGame extends Game{
         int[] playerStrength
     ) {
 
-        // L'adversaire a maintenant une formation complète
+        // The opponent now has a complete formation
         if (neededCards == 0) {
 
             int[] opponentStrength = getFormationStrength(opponentCards);
 
-            // Comparer les rangs
+            // Compare formation ranks
             if (opponentStrength[0] > playerStrength[0]) {
                 return true;
             }
@@ -362,7 +362,7 @@ public class ClassicGame extends Game{
                 return false;
             }
 
-            // Comparer les sommes
+            // Compare formation sums
             return opponentStrength[1] > playerStrength[1];
         }
 
@@ -400,15 +400,15 @@ public class ClassicGame extends Game{
                     consecutiveCount = 0;
                 }
 
-                // Condition 1 : posséder 5 Battlefields
+                // Condition 1: Own 5 battlefields
                 if (claimedCount >= 5) {
-                    System.out.println("Le joueur " + player.getName() + " a gagné !");
+                    System.out.println("Player " + player.getName() + " has won!");
                     return true;
                 }
 
-                // Condition 2 : posséder 3 Battlefields consécutifs
+                // Condition 2: Own 3 consecutive battlefields
                 if (consecutiveCount >= 3) {
-                    System.out.println("Le joueur " + player.getName() + " a gagné !");
+                    System.out.println("Player " + player.getName() + " has won!");
                     return true;
                 }
             }
