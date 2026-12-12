@@ -48,6 +48,31 @@ public class ClanCard extends Card {
     }
 
     @Override
+    public boolean isPlayable(Player player, Game game) {
+
+        for (Battlefield battlefield : game.getBattlefields()) {
+
+            if (battlefield.getOwner() != null) {
+                continue;
+            }
+
+            List<Card> playerCards;
+
+            if (player.getSide() == PlayerSide.NORTH) {
+                playerCards = battlefield.getNorth();
+            } else {
+                playerCards = battlefield.getSouth();
+            }
+
+            if (playerCards.size() < battlefield.getMaxCardsPerSide()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
     public void applyEffect(Player player, Game game) {
 
         List<Player> players = game.getPlayers();
@@ -63,7 +88,14 @@ public class ClanCard extends Card {
         );
 
         PlayerResponse response = player.receive(request);
+        if (response == null || response.getChoice() == null) {
+            throw new IllegalStateException("Invalid battlefield choice.");
+        }
+
         Choice choice = response.getChoice();
+        if (!choice.isAvailable()) {
+            throw new IllegalStateException("This battlefield is full.");
+        }
 
         Battlefield battlefield = game.getBattlefields().get(choice.getId()-1);
         battlefield.addCard(this, player);

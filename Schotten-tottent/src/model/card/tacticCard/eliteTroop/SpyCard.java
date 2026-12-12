@@ -17,5 +17,11 @@ public class SpyCard extends EliteTroopCard {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
     }
+
+    @Override
+    public boolean isPlayable(Player player, Game game) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isPlayable'");
+    }
     
 }

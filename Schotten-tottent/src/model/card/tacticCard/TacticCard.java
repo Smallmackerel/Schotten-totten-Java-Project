@@ -22,5 +22,8 @@ public abstract class TacticCard extends Card {
     }
 
     @Override
+    public abstract boolean isPlayable(Player player, Game game);
+
+    @Override
     public abstract void applyEffect(Player player, Game game);
 }

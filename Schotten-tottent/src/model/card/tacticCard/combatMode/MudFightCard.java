@@ -1,6 +1,7 @@
 package model.card.tacticCard.combatMode;
 
 import controller.game.Game;
+import model.Battlefield;
 import model.player.Player;
 
 public class MudFightCard extends CombatModeCard {
@@ -17,5 +18,4 @@ public class MudFightCard extends CombatModeCard {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
     }
-    
 }

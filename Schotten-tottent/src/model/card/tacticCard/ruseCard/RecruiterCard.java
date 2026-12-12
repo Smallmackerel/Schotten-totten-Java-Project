@@ -1,5 +1,6 @@
 package model.card.tacticCard.ruseCard;
 
+import controller.communication.DeckState;
 import controller.game.Game;
 import model.player.Player;
 
@@ -16,6 +17,15 @@ public class RecruiterCard extends RuseCard {
     public void applyEffect(Player player, Game game) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+    }
+
+    @Override
+    public boolean isPlayable(Player player, Game game) {
+        int totalCards = 0;
+        for (DeckState deckState : game.getDecksState()) {
+            totalCards += deckState.getRemainingCards();
+        }
+        return totalCards >= 3;
     }
     
 }

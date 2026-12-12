@@ -19,5 +19,7 @@ public abstract class Card {
         this.description = description;
     }
 
+    public abstract boolean isPlayable(Player player, Game game);
+
     public abstract void applyEffect(Player player, Game game);
 }
