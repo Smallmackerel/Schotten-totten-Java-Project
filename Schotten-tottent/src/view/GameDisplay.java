@@ -15,18 +15,18 @@ public final class GameDisplay {
     public static String displayGame(
         List<Battlefield> battlefields,
         Player player,
-        Player playerAdverse,
+        Player opponent,
         List<DeckState> decksState
     ) {
         StringBuilder display = new StringBuilder();
 
-        // Main du joueur adverse
-        display.append("=== ADVERSAIRE ===\n");
-        display.append("Cartes en main : ")
-               .append(playerAdverse.getCards().size())
+        // Opponent's hand
+        display.append("=== OPPONENT ===\n");
+        display.append("Cards in hand: ")
+               .append(opponent.getCards().size())
                .append("\n\n");
 
-        // Battlefields : 3 par ligne
+        // Battlefields: 3 per row
         display.append("=== BATTLEFIELDS ===\n\n");
 
         int columnWidth = 50;
@@ -35,7 +35,7 @@ public final class GameDisplay {
 
             int end = Math.min(i + 3, battlefields.size());
 
-            // Numéros et état des Battlefields
+            // Battlefield numbers and status
             for (int j = i; j < end; j++) {
                 Battlefield battlefield = battlefields.get(j);
 
@@ -50,7 +50,7 @@ public final class GameDisplay {
             }
             display.append("\n");
 
-            // Cartes North
+            // North cards
             for (int j = i; j < end; j++) {
                 Battlefield battlefield = battlefields.get(j);
 
@@ -61,7 +61,7 @@ public final class GameDisplay {
             }
             display.append("\n");
 
-            // Cartes South
+            // South cards
             for (int j = i; j < end; j++) {
                 Battlefield battlefield = battlefields.get(j);
 
@@ -74,7 +74,7 @@ public final class GameDisplay {
             display.append("\n\n");
         }
 
-        // Main du joueur
+        // Player's hand
         display.append("=== YOUR HAND ===\n");
 
         int cardIndex = 1;
@@ -86,7 +86,7 @@ public final class GameDisplay {
                    .append("\n");
         }
 
-        // État des decks
+        // Deck status
         display.append("\n=== DECKS ===\n");
 
         for (DeckState deckState : decksState) {

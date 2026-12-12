@@ -2,7 +2,6 @@ package controller.game;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import controller.communication.DeckState;
 import controller.game.factory.GameMode;
 import model.Battlefield;
@@ -18,7 +17,7 @@ public abstract class Game {
 
     public Game(GameMode gameMode, List<Player> players){
         if (players == null || players.size() != 2) {
-            throw new IllegalArgumentException("ClassicGame requires exactly 2 players.");
+            throw new IllegalArgumentException("A game requires exactly 2 players.");
         }
         this.gameMode = gameMode;
         this.players = players;
@@ -50,14 +49,7 @@ public abstract class Game {
                     consecutiveCount = 0;
                 }
 
-                // Condition 1: Own 5 battlefields
-                if (claimedCount >= 5) {
-                    System.out.println("Player " + player.getName() + " has won!");
-                    return true;
-                }
-
-                // Condition 2: Own 3 consecutive battlefields
-                if (consecutiveCount >= 3) {
+                if (claimedCount >= 5 || consecutiveCount >= 3) {
                     System.out.println("Player " + player.getName() + " has won!");
                     return true;
                 }

@@ -22,9 +22,9 @@ public class HumanPlayer extends Player {
     @Override
     public PlayerResponse receive(GameMessage gameMessage) {
 
-        // Vérifier que le message n'est pas null
+        // Check that the message is not null
         if (gameMessage == null) {
-            throw new IllegalArgumentException("GameMessage ne peut pas être null.");
+            throw new IllegalArgumentException("GameMessage cannot be null.");
         }
 
         if (gameMessage.getType() == MessageType.REQUEST) {
@@ -38,20 +38,20 @@ public class HumanPlayer extends Player {
 
             List<Choice> choices = gameMessage.getPossibleChoices();
 
-            // Vérifier que des choix sont disponibles
+            // Check that choices are available
             if (choices == null || choices.isEmpty()) {
-                throw new IllegalStateException("Aucun choix disponible.");
+                throw new IllegalStateException("No choices available.");
             }
 
             Choice choice = null;
 
             while (choice == null) {
 
-                System.out.print("Votre choix : ");
+                System.out.print("Your choice: ");
 
-                // Vérifier que la saisie est un entier
+                // Check that the input is an integer
                 if (!scanner.hasNextInt()) {
-                    System.out.println("Veuillez saisir un nombre entier.");
+                    System.out.println("Please enter an integer.");
                     scanner.nextLine();
                     continue;
                 }
@@ -67,7 +67,7 @@ public class HumanPlayer extends Player {
             return null;
         }
 
-        throw new IllegalArgumentException("Type de message inconnu.");
+        throw new IllegalArgumentException("Unknown message type.");
     }
 
     private Choice findChoiceById(List<Choice> choices, int id) {
@@ -75,7 +75,7 @@ public class HumanPlayer extends Player {
         for (Choice choice : choices) {
             if (choice.getId() == id) {
                 if (!choice.isAvailable()) {
-                    System.out.println("Ce choix n'est pas disponible. Réessayez.");
+                    System.out.println("This choice is not available. Try again.");
                     return null;
                 }
 
@@ -83,7 +83,7 @@ public class HumanPlayer extends Player {
             }
         }
 
-        System.out.println("Identifiant invalide. Réessayez.");
+        System.out.println("Invalid ID. Try again.");
         return null;
     }
 }

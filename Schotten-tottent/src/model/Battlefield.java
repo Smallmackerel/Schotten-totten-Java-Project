@@ -71,7 +71,7 @@ public class Battlefield {
 
         cards.add(card);
 
-        // Enregistrer le premier joueur ayant complété sa formation
+        // Record the first player to complete their formation
         if (cards.size() == maxCardsPerSide) {
             setFirstCompletedSide(player);
         }

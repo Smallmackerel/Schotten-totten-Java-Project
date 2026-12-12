@@ -55,7 +55,7 @@ public class ClanCard extends Card {
         
         GameMessage request = new GameMessage(
             MessageType.REQUEST,
-            "Veuillez choisir la borne ou vous voulez placer la carte",
+            "Please choose the battlefield where you want to place the card.",
             new BoardState(game.getBattlefields(), game.getDecksState()),
             GameDisplay.displayGame(game.getBattlefields(), player, opponent, game.getDecksState()), 
             player.getCards(),
@@ -83,7 +83,7 @@ public class ClanCard extends Card {
             choices.add(new Choice(
                 battlefield.getId(),
                 "Battlefield " + battlefield.getId(),
-                "Placer une carte sur la borne " + battlefield.getId(),
+                "Place a card on battlefield " + battlefield.getId(),
                 available
             ));
         }
