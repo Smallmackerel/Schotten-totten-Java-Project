@@ -1,10 +1,13 @@
 package model.card.tacticCard.eliteTroop;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import controller.game.Game;
 import model.battlefield.Battlefield;
 import model.card.Card;
+import model.card.clanCard.ClanCard;
+import model.card.clanCard.Colors;
 import model.player.Player;
 import model.player.PlayerSide;
 
@@ -59,6 +62,22 @@ public class JokerCard extends EliteTroopCard {
         }
 
         return false;
+    }
+
+    public List<ClanCard> getPossibleClanCards() {
+        List<ClanCard> possibleCards = new ArrayList<>();
+
+        for (Colors color : Colors.values()) {
+            for (int value = 1; value <= 9; value++) {
+                possibleCards.add(new ClanCard(
+                    "Possible representation of the Joker card.",
+                    value,
+                    color
+                ));
+            }
+        }
+
+        return possibleCards;
     }
     
 }
