@@ -3,7 +3,7 @@ package model.card.tacticCard.eliteTroop;
 import java.util.List;
 
 import controller.game.Game;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.Card;
 import model.player.Player;
 import model.player.PlayerSide;
@@ -15,12 +15,6 @@ public class JokerCard extends EliteTroopCard {
             "Choose the color and value of this card when claiming a battlefield.",
             "Joker"
         );
-    }
-
-    @Override
-    public void applyEffect(Player player, Game game) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
     }
 
     @Override

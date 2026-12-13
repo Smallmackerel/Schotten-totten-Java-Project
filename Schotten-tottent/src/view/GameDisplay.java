@@ -4,7 +4,7 @@ package view;
 import java.util.List;
 
 import controller.communication.DeckState;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.player.Player;
 
 public final class GameDisplay {

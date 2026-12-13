@@ -20,6 +20,10 @@ public abstract class Deck {
         this.cards.add(card);
     }
 
+    public void addCardToBottom(Card card) {
+        cards.add(0, card);
+    }
+
     public Card drawCard() {
         if (this.cards.isEmpty()) {
             return null;

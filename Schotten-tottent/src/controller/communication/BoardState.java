@@ -1,7 +1,8 @@
 package controller.communication;
 
 import java.util.List;
-import model.Battlefield;
+
+import model.battlefield.Battlefield;
 
 public class BoardState {
 

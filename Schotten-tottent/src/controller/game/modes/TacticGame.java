@@ -11,7 +11,7 @@ import controller.communication.MessageType;
 import controller.communication.PlayerResponse;
 import controller.game.Game;
 import controller.game.factory.GameMode;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.Card;
 import model.card.tacticCard.TacticCard;
 import model.deck.ClanDeck;
@@ -242,5 +242,29 @@ public class TacticGame extends Game{
         }
 
         return choices;
-    }    
+    }
+
+    @Override
+    public Card drawCardFromDeck(int deckId) {
+
+        if (deckId == 1) {
+            return clanDeck.drawCard();
+        }
+
+        if (deckId == 2) {
+            return tacticDeck.drawCard();
+        }
+
+        return null;
+    }
+
+    @Override
+    public void returnCardToBottom(Card card) {
+
+        if (card instanceof TacticCard) {
+            tacticDeck.addCardToBottom(card);
+        } else {
+            clanDeck.addCardToBottom(card);
+        }
+    } 
 }

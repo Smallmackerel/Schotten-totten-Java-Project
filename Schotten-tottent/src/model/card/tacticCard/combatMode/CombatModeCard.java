@@ -1,7 +1,7 @@
 package model.card.tacticCard.combatMode;
 
 import controller.game.Game;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.tacticCard.TacticCard;
 import model.player.Player;
 

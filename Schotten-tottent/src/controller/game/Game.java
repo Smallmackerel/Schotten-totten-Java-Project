@@ -6,7 +6,7 @@ import java.util.List;
 import controller.communication.Choice;
 import controller.communication.DeckState;
 import controller.game.factory.GameMode;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.Card;
 import model.player.Player;
 import model.player.PlayerSide;
@@ -29,6 +29,10 @@ public abstract class Game {
     public abstract void play();
 
     protected abstract void drawCard(Player player);
+
+    public abstract Card drawCardFromDeck(int deckId);
+
+    public abstract void returnCardToBottom(Card card);
 
     protected abstract boolean playCard(Player player);
 

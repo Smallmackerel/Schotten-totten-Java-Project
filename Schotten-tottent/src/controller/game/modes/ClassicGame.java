@@ -13,7 +13,7 @@ import controller.communication.MessageType;
 import controller.communication.PlayerResponse;
 import controller.game.Game;
 import controller.game.factory.GameMode;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.Card;
 import model.card.clanCard.ClanCard;
 import model.card.clanCard.Colors;
@@ -405,5 +405,17 @@ public class ClassicGame extends Game{
         }
 
         return false;
+    }
+
+    @Override
+    public Card drawCardFromDeck(int deckId) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'drawCardFromDeck'");
+    }
+
+    @Override
+    public void returnCardToBottom(Card card) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'returnCardToBottom'");
     }
 }

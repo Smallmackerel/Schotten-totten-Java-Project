@@ -1,6 +1,7 @@
-package model;
+package model.battlefield;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import model.card.Card;
@@ -11,11 +12,25 @@ import model.player.PlayerSide;
 public class Battlefield {
 
     private static int counter = 0;
+
     private final int id;
     private List<Card> north = new ArrayList<>();
     private List<Card> south = new ArrayList<>();
+
     private List<TacticCard> cardsOnBattlefield = new ArrayList<>();
+
     private int maxCardsPerSide = 3;
+    private List<FormationType> formationRanking = new ArrayList<>(
+        Arrays.asList(
+            FormationType.STRAIGHT_FLUSH,
+            FormationType.THREE_OF_A_KIND,
+            FormationType.FLUSH,
+            FormationType.STRAIGHT,
+            FormationType.SUM
+        )
+    );
+
+
     private Player owner;
     private Player firstCompletedSide;
 
@@ -39,6 +54,10 @@ public class Battlefield {
         return cardsOnBattlefield;
     }
 
+    public void addCardsOnBattlefield(TacticCard card) {
+        cardsOnBattlefield.add(card);
+    }
+
     public Player getOwner() {
         return owner;
     }
@@ -49,6 +68,18 @@ public class Battlefield {
 
     public int getMaxCardsPerSide() {
         return maxCardsPerSide;
+    }
+
+    public void setMaxCardsPerSide(int maxCardsPerSide) {
+        this.maxCardsPerSide = maxCardsPerSide;
+    }
+
+    public List<FormationType> getFormationRanking() {
+        return formationRanking;
+    }
+
+    public void setFormationRanking(List<FormationType> formationRanking) {
+        this.formationRanking = new ArrayList<>(formationRanking);
     }
 
     public boolean addCard(Card card, Player player) {

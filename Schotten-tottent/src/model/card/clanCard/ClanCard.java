@@ -10,7 +10,7 @@ import controller.communication.GameMessage;
 import controller.communication.MessageType;
 import controller.communication.PlayerResponse;
 import controller.game.Game;
-import model.Battlefield;
+import model.battlefield.Battlefield;
 import model.card.Card;
 import model.player.Player;
 import model.player.PlayerSide;
