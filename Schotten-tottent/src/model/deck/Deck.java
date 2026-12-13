@@ -35,4 +35,8 @@ public abstract class Deck {
         return this.cards.size();
     }
 
+    public List<Card> getCards() {
+        return new ArrayList<>(cards);
+    }
+
 }
