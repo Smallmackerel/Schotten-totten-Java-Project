@@ -29,24 +29,6 @@ public class ExpertGame extends Game{
     }
 
     @Override
-    protected Player verifyClaim(Battlefield battlefield) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verifyClaim'");
-    }
-
-    @Override
-    protected int[] getFormationStrength(List<Card> cards) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFormationStrength'");
-    }
-
-    @Override
-    protected Player claimEarly(Battlefield battlefield) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'claimEarly'");
-    }
-
-    @Override
     protected void drawCard(Player player) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'drawCard'");
@@ -68,6 +50,12 @@ public class ExpertGame extends Game{
     public void returnCardToBottom(Card card) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'returnCardToBottom'");
+    }
+
+    @Override
+    protected List<Card> getAvailableCards(Player claimant) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAvailableCards'");
     }
     
 }

@@ -13,7 +13,9 @@ import controller.game.Game;
 import controller.game.factory.GameMode;
 import model.battlefield.Battlefield;
 import model.card.Card;
+import model.card.clanCard.ClanCard;
 import model.card.tacticCard.TacticCard;
+import model.card.tacticCard.eliteTroop.EliteTroopCard;
 import model.deck.ClanDeck;
 import model.deck.TacticDeck;
 import model.player.Player;
@@ -68,7 +70,7 @@ public class TacticGame extends Game{
 
                 drawCard(player);
 
-                verifyAllClaims();
+                verifyAllClaims(player);
 
                 if (isGameOver()) break;
             }
@@ -202,24 +204,6 @@ public class TacticGame extends Game{
         return decksState;
     }
 
-    @Override
-    protected Player verifyClaim(Battlefield battlefield) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'verifyClaim'");
-    }
-
-    @Override
-    protected int[] getFormationStrength(List<Card> cards) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFormationStrength'");
-    }
-
-    @Override
-    protected Player claimEarly(Battlefield battlefield) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'claimEarly'");
-    }
-
     private List<Choice> getCardChoices(Player player) {
         List<Choice> choices = new ArrayList<>();
 
@@ -266,5 +250,31 @@ public class TacticGame extends Game{
         } else {
             clanDeck.addCardToBottom(card);
         }
-    } 
+    }
+
+    @Override
+    protected List<Card> getAvailableCards(Player claimant) {
+
+        List<Card> availableCards = new ArrayList<>();
+
+        // Add cards from both players' hands
+        for (Player player : players) {
+            availableCards.addAll(player.getCards());
+        }
+
+        // Add cards remaining in both decks
+        availableCards.addAll(clanDeck.getCards());
+        availableCards.addAll(tacticDeck.getCards());
+
+        // Keep only cards that can contribute to a formation
+        List<Card> formationCards = new ArrayList<>();
+
+        for (Card card : availableCards) {
+            if (card instanceof ClanCard || card instanceof EliteTroopCard) {
+                formationCards.add(card);
+            }
+        }
+
+        return formationCards;
+    }
 }

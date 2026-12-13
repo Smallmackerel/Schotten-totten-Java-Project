@@ -1,7 +1,6 @@
 package controller.game.modes;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,7 +18,6 @@ import model.card.clanCard.ClanCard;
 import model.card.clanCard.Colors;
 import model.deck.ClanDeck;
 import model.player.Player;
-import model.player.PlayerSide;
 import view.GameDisplay;
 
 public class ClassicGame extends Game{
@@ -64,7 +62,7 @@ public class ClassicGame extends Game{
 
                 drawCard(player);
 
-                verifyAllClaims();
+                verifyAllClaims(player);
 
                 if (isGameOver()) break;
             }
@@ -147,183 +145,8 @@ public class ClassicGame extends Game{
         return choices;
     }
 
-
-    protected Player verifyClaim(Battlefield battlefield) {
-
-        // Check whether the battlefield has already been claimed
-        if (battlefield.getOwner() != null) {
-            return null;
-        }
-
-        int maxCards = battlefield.getMaxCardsPerSide();
-
-        List<Card> north = battlefield.getNorth();
-        List<Card> south = battlefield.getSouth();
-
-        boolean northFull = north.size() == maxCards;
-        boolean southFull = south.size() == maxCards;
-
-        // Neither side is complete
-        if (!northFull && !southFull) {
-            return null;
-        }
-
-        // Both sides are complete: normal claim
-        if (northFull && southFull) {
-
-            int[] northStrength = getFormationStrength(north);
-            int[] southStrength = getFormationStrength(south);
-
-            Player winner = null;
-
-            if (northStrength[0] > southStrength[0]) {
-                winner = getPlayerBySide(PlayerSide.NORTH);
-            } else if (northStrength[0] < southStrength[0]) {
-                winner = getPlayerBySide(PlayerSide.SOUTH);
-            } else if (northStrength[1] > southStrength[1]) {
-                winner = getPlayerBySide(PlayerSide.NORTH);
-            } else if (northStrength[1] < southStrength[1]) {
-                winner = getPlayerBySide(PlayerSide.SOUTH);
-            } else {
-                winner = battlefield.getFirstCompletedSide();
-            }
-
-            battlefield.setOwner(winner);
-            return winner;
-        }
-
-        // Only one side is complete: early claim
-        return claimEarly(battlefield);
-    }
-
-    protected int[] getFormationStrength(List<Card> cards) {
-
-        if (cards == null || cards.isEmpty()) {
-            throw new IllegalArgumentException("The formation is empty.");
-        }
-
-        List<ClanCard> clanCards = new ArrayList<>();
-        List<Integer> values = new ArrayList<>();
-
-        int sum = 0;
-
-        // Check card types and retrieve their values
-        for (Card card : cards) {
-
-            if (!(card instanceof ClanCard clanCard)) {
-                throw new IllegalArgumentException(
-                    "A non-ClanCard is present in Classic mode."
-                );
-            }
-
-            clanCards.add(clanCard);
-            values.add(clanCard.getValue());
-            sum += clanCard.getValue();
-        }
-
-        // Sort values in ascending order
-        Collections.sort(values);
-
-        // Check whether all cards have the same color
-        boolean sameColor = true;
-        Colors firstColor = clanCards.get(0).getColor();
-
-        for (ClanCard card : clanCards) {
-            if (card.getColor() != firstColor) {
-                sameColor = false;
-                break;
-            }
-        }
-
-        // Check whether all cards have the same value
-        boolean sameValue = true;
-        int firstValue = values.get(0);
-
-        for (int value : values) {
-            if (value != firstValue) {
-                sameValue = false;
-                break;
-            }
-        }
-
-        // Check whether the values are consecutive
-        boolean straight = true;
-
-        for (int i = 1; i < values.size(); i++) {
-            if (values.get(i) != values.get(i - 1) + 1) {
-                straight = false;
-                break;
-            }
-        }
-
-        // Determine the formation rank
-        int rank;
-
-        if (sameColor && straight) {
-            rank = 5; // Straight flush
-        } else if (sameValue) {
-            rank = 4; // Three of a kind
-        } else if (sameColor) {
-            rank = 3; // Flush
-        } else if (straight) {
-            rank = 2; // Straight
-        } else {
-            rank = 1; // Sum
-        }
-
-        return new int[]{rank, sum};
-    }
-
-    protected Player claimEarly(Battlefield battlefield) {
-
-        List<Card> north = battlefield.getNorth();
-        List<Card> south = battlefield.getSouth();
-
-        int maxCards = battlefield.getMaxCardsPerSide();
-
-        Player claimant = null;
-        List<Card> claimantCards;
-        List<Card> opponentCards;
-
-        // Determine which side completed its formation
-        if (north.size() == maxCards && south.size() < maxCards) {
-
-            claimant = getPlayerBySide(PlayerSide.NORTH);
-            claimantCards = north;
-            opponentCards = south;
-
-        } else if (south.size() == maxCards && north.size() < maxCards) {
-
-            claimant = getPlayerBySide(PlayerSide.SOUTH);
-            claimantCards = south;
-            opponentCards = north;
-
-        } else {
-            return null;
-        }
-
-        int[] claimantStrength = getFormationStrength(claimantCards);
-
-        List<ClanCard> unseenCards = getUnseenClanCards();
-
-        boolean opponentCanBeat = canOpponentBeat(
-            new ArrayList<>(opponentCards),
-            unseenCards,
-            maxCards - opponentCards.size(),
-            0,
-            claimantStrength
-        );
-
-        if (!opponentCanBeat) {
-            battlefield.setOwner(claimant);
-            return claimant;
-        }
-
-        return null;
-    }
-
-
-    private List<ClanCard> getUnseenClanCards() {
+    @Override
+    protected List<Card> getAvailableCards(Player claimant) {
 
         Set<ClanCard> unavailableCards = new HashSet<>();
 
@@ -343,7 +166,7 @@ public class ClassicGame extends Game{
             }
         }
 
-        List<ClanCard> unseenCards = new ArrayList<>();
+        List<Card> availableCards = new ArrayList<>();
 
         // Generate all 54 possible cards
         for (Colors color : Colors.values()) {
@@ -352,61 +175,14 @@ public class ClassicGame extends Game{
                 ClanCard card = new ClanCard("", value, color);
 
                 if (!unavailableCards.contains(card)) {
-                    unseenCards.add(card);
+                    availableCards.add(card);
                 }
             }
         }
 
-        return unseenCards;
+        return availableCards;
     }
     
-    private boolean canOpponentBeat(
-        List<Card> opponentCards,
-        List<ClanCard> unseenCards,
-        int neededCards,
-        int startIndex,
-        int[] playerStrength
-    ) {
-
-        // The opponent now has a complete formation
-        if (neededCards == 0) {
-
-            int[] opponentStrength = getFormationStrength(opponentCards);
-
-            // Compare formation ranks
-            if (opponentStrength[0] > playerStrength[0]) {
-                return true;
-            }
-
-            if (opponentStrength[0] < playerStrength[0]) {
-                return false;
-            }
-
-            // Compare formation sums
-            return opponentStrength[1] > playerStrength[1];
-        }
-
-        for (int i = startIndex; i <= unseenCards.size() - neededCards; i++) {
-
-            opponentCards.add(unseenCards.get(i));
-
-            if (canOpponentBeat(
-                opponentCards,
-                unseenCards,
-                neededCards - 1,
-                i + 1,
-                playerStrength
-            )) {
-                opponentCards.remove(opponentCards.size() - 1);
-                return true;
-            }
-
-            opponentCards.remove(opponentCards.size() - 1);
-        }
-
-        return false;
-    }
-
     @Override
     public Card drawCardFromDeck(int deckId) {
         // TODO Auto-generated method stub

@@ -11,6 +11,7 @@ import controller.communication.PlayerResponse;
 import controller.game.Game;
 import model.battlefield.Battlefield;
 import model.card.Card;
+import model.card.clanCard.ClanCard;
 import model.card.tacticCard.TacticCard;
 import model.player.Player;
 import model.player.PlayerSide;
@@ -119,5 +120,7 @@ public abstract class EliteTroopCard extends TacticCard {
         if (!selectedBattlefield.addCard(this, player)) {
             throw new IllegalStateException("Unable to place the card.");
         }
-    }   
+    }
+    
+    public abstract List<ClanCard> getPossibleClanCards();
 }

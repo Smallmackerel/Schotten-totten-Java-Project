@@ -38,12 +38,6 @@ public abstract class Game {
 
     public abstract List<DeckState> getDecksState();
 
-    protected abstract int[] getFormationStrength(List<Card> cards);
-
-    protected abstract Player verifyClaim(Battlefield battlefield);
-
-    protected abstract Player claimEarly(Battlefield battlefield);
-
     public List<Battlefield> getBattlefields() {
         return battlefields;
     }
@@ -93,9 +87,45 @@ public abstract class Game {
         return false;
     }
 
-    protected void verifyAllClaims() {
+
+    protected Player verifyClaim(Battlefield battlefield, Player player) {
+
+        if (battlefield.getOwner() != null) {
+            return null;
+        }
+
+        Player winner;
+
+        if (battlefield.isReadyToDetermineWinner()) {
+
+            winner = battlefield.determineWinner(
+                getPlayerBySide(PlayerSide.NORTH),
+                getPlayerBySide(PlayerSide.SOUTH)
+            );
+
+        } else {
+
+            List<Card> availableCards = getAvailableCards(player);
+
+            winner = battlefield.determineEarlyWinner(
+                player,
+                availableCards
+            );
+        }
+
+        if (winner == player) {
+            battlefield.setOwner(winner);
+            return winner;
+        }
+
+        return null;
+    }
+
+    protected abstract List<Card> getAvailableCards(Player claimant);
+
+    protected void verifyAllClaims(Player currentPlayer) {
         for (Battlefield battlefield : battlefields) {
-            verifyClaim(battlefield);
+            verifyClaim(battlefield, currentPlayer);
         }
     }
 
