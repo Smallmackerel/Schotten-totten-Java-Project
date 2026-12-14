@@ -37,6 +37,8 @@ public class ExpertGame extends TacticGame{
 
                 skippedTurns = 0;
 
+                GameMessage.incrementWorkflowId();
+
                 drawCard(player);
             }
         }

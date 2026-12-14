@@ -66,6 +66,8 @@ public class TacticGame extends Game{
                     continue;
                 }
 
+                GameMessage.incrementWorkflowId();
+
                 skippedTurns = 0;
 
                 drawCard(player);
