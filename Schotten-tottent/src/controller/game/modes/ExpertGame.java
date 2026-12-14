@@ -2,60 +2,43 @@ package controller.game.modes;
 
 import java.util.List;
 
-import controller.communication.DeckState;
-import controller.game.Game;
-import controller.game.factory.GameMode;
-import model.battlefield.Battlefield;
-import model.card.Card;
+import controller.communication.GameMessage;
 import model.player.Player;
 
-public class ExpertGame extends Game{
+public class ExpertGame extends TacticGame{
 
-    public ExpertGame(List<Player> players) {
-        super(GameMode.EXPERT, players);
-        //TODO Auto-generated constructor stub
+    public ExpertGame(List<Player> players){
+        super(players);
     }
 
     @Override
     public void play() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'play'");
-    }
+        int skippedTurns = 0;
 
-    @Override
-    public List<DeckState> getDecksState() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getDecksState'");
-    }
+        while (!isGameOver()) {
+            for (Player player : players) {
 
-    @Override
-    protected void drawCard(Player player) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'drawCard'");
-    }
+                verifyAllClaims(player);
 
-    @Override
-    protected boolean playCard(Player player) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'playCard'");
-    }
+                if (isGameOver()) break;
 
-    @Override
-    public Card drawCardFromDeck(int deckId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'drawCardFromDeck'");
-    }
+                GameMessage.incrementWorkflowId();
 
-    @Override
-    public void returnCardToBottom(Card card) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'returnCardToBottom'");
-    }
+                if (!playCard(player)) {
+                    skippedTurns++;
 
-    @Override
-    protected List<Card> getAvailableCards(Player claimant) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAvailableCards'");
-    }
-    
+                    if (skippedTurns >= players.size()) {
+                        System.out.println("No player can play. Game stopped.");
+                        return;
+                    }
+
+                    continue;
+                }
+
+                skippedTurns = 0;
+
+                drawCard(player);
+            }
+        }
+    }    
 }
