@@ -39,4 +39,12 @@ public abstract class Player {
     public void removeCard(Card card){
         this.cards.remove(card);
     }
+
+    public Card getCardById(int id) {
+        if (id < 1 || id > cards.size()) {
+            return null;
+        }
+
+        return cards.get(id - 1);
+    }
 }

@@ -1,6 +1,9 @@
 package model.card;
 
-public class Card {
+import controller.game.Game;
+import model.player.Player;
+
+public abstract class Card {
 
     private String description;
  
@@ -15,4 +18,8 @@ public class Card {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    public abstract boolean isPlayable(Player player, Game game);
+
+    public abstract void applyEffect(Player player, Game game);
 }
