@@ -3,10 +3,8 @@ package model.card.tacticCard.eliteTroop;
 import java.util.ArrayList;
 import java.util.List;
 
-import controller.game.Game;
 import model.card.clanCard.ClanCard;
 import model.card.clanCard.Colors;
-import model.player.Player;
 
 public class SpyCard extends EliteTroopCard {
 
