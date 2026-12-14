@@ -83,6 +83,7 @@ public class RecruiterCard extends RuseCard {
             }
 
             player.addCard(drawnCard);
+            GameMessage.incrementWorkflowId();
         }
 
         // STEP 2: Return two cards to their respective decks
@@ -132,6 +133,7 @@ public class RecruiterCard extends RuseCard {
 
             player.removeCard(selectedCard);
             game.returnCardToBottom(selectedCard);
+            GameMessage.incrementWorkflowId();
         }
     }
 
