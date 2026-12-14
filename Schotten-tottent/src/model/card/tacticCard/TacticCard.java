@@ -22,6 +22,11 @@ public abstract class TacticCard extends Card {
     }
 
     @Override
+    public String toString() {
+        return getName();
+    }
+
+    @Override
     public abstract boolean isPlayable(Player player, Game game);
 
     @Override

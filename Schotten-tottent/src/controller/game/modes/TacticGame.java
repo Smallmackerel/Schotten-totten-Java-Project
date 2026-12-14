@@ -158,7 +158,7 @@ public class TacticGame extends Game{
 
         GameMessage drawRequest = new GameMessage(
             MessageType.REQUEST,
-            "Choose a deck to draw from.",
+            "Choose a deck to draw from (1 = Clan Deck, 2 = Tactic Deck).",
             new BoardState(battlefields, getDecksState()),
             GameDisplay.displayGame(
                 battlefields, player, opponent, getDecksState()
