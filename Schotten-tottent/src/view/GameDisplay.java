@@ -1,4 +1,3 @@
-
 package view;
 
 import java.util.List;
@@ -6,6 +5,7 @@ import java.util.List;
 import controller.communication.DeckState;
 import model.battlefield.Battlefield;
 import model.player.Player;
+import model.player.PlayerSide;
 
 public final class GameDisplay {
 
@@ -20,13 +20,22 @@ public final class GameDisplay {
     ) {
         StringBuilder display = new StringBuilder();
 
-        // Opponent's hand
-        display.append("=== OPPONENT ===\n");
+        // Opponent information
+        display.append("=== OPPONENT: ")
+               .append(opponent.getName())
+               .append(" ===\n");
+
         display.append("Cards in hand: ")
                .append(opponent.getCards().size())
                .append("\n\n");
 
-        // Battlefields: 3 per row
+        // Determine the player's orientation
+        boolean isNorthPlayer = player.getSide() == PlayerSide.NORTH;
+
+        String topSide = isNorthPlayer ? "SOUTH" : "NORTH";
+        String bottomSide = isNorthPlayer ? "NORTH" : "SOUTH";
+
+        // Battlefields
         display.append("=== BATTLEFIELDS ===\n\n");
 
         int columnWidth = 50;
@@ -50,32 +59,55 @@ public final class GameDisplay {
             }
             display.append("\n");
 
-            // North cards
+            // Top player's cards
             for (int j = i; j < end; j++) {
                 Battlefield battlefield = battlefields.get(j);
 
+                List<?> cards = topSide.equals("NORTH")
+                    ? battlefield.getNorth()
+                    : battlefield.getSouth();
+
                 display.append(String.format(
                     "%-" + columnWidth + "s",
-                    "North: " + battlefield.getNorth()
+                    topSide + ": " + cards
                 ));
             }
             display.append("\n");
 
-            // South cards
+            // Bottom player's cards
+            for (int j = i; j < end; j++) {
+                Battlefield battlefield = battlefields.get(j);
+
+                List<?> cards = bottomSide.equals("NORTH")
+                    ? battlefield.getNorth()
+                    : battlefield.getSouth();
+
+                display.append(String.format(
+                    "%-" + columnWidth + "s",
+                    bottomSide + ": " + cards
+                ));
+            }
+            display.append("\n");
+
+            // Tactic cards on each battlefield
             for (int j = i; j < end; j++) {
                 Battlefield battlefield = battlefields.get(j);
 
                 display.append(String.format(
                     "%-" + columnWidth + "s",
-                    "South: " + battlefield.getSouth()
+                    "Tactic cards: " + battlefield.getCardsOnBattlefield()
                 ));
             }
 
             display.append("\n\n");
         }
 
-        // Player's hand
-        display.append("=== YOUR HAND ===\n");
+        // Current player's hand
+        display.append("=== YOUR HAND: ")
+               .append(player.getName())
+               .append(" (")
+               .append(player.getSide())
+               .append(") ===\n");
 
         int cardIndex = 1;
 
